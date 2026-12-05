@@ -67,7 +67,8 @@ def calculate_average(data, metric):
 
 def main():
   greet()
-  print(calculate_average(health_data, "sleep"))
+  metric = input("Which metric would you like to analyze? ")
+  print(calculate_average(health_data, "metric"))
   
 if __name__ == "__main__":
   main()
