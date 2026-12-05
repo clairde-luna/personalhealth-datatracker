@@ -64,3 +64,10 @@ def calculate_average(data, metric):
     total += day[metric]
   
   return total / len(data)
+
+def main():
+  greet()
+  print(calculate_average(health_data, "sleep"))
+  
+if __name__ == "__main__":
+  main()
