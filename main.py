@@ -50,6 +50,13 @@ def greet():
 def calculate_average(data, metric):
   total = 0
   for day in data:
-    total += day[metric]
+
+    #check if the metric exists
+    if metric not in day:
+      raise ValueError("Missing health metric:" + metric)
+
+    #if it does exist, then continue
+    else:
+      total += day[metric]
 
   return total / len(data)
