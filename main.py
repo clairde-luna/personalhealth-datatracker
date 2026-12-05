@@ -48,15 +48,19 @@ def greet():
 
 # calculate the average of a specific metric
 def calculate_average(data, metric):
-  total = 0
+  
+  # check if the dataset is empty
+  if not data:
+    raise ValueError("Dataset cannot be empty")
+
+  # check if the metric exists for every single day
   for day in data:
-
-    #check if the metric exists
     if metric not in day:
-      raise ValueError("Missing health metric:" + metric)
+      raise ValueError("Missing health metric: " + metric)
 
-    #if it does exist, then continue
-    else:
-      total += day[metric]
-
+  total = 0
+  
+  for day in data:
+    total += day[metric]
+  
   return total / len(data)
