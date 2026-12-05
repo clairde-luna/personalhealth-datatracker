@@ -42,3 +42,19 @@ health_data = [
 
 # MAIN FUNCTIONS
 
+# greets the user
+def greet():
+  print("Welcome to your Health Tracker!")
+
+def calculate_average_steps():
+  total_steps = 0
+
+  for day in health_data:
+    total_steps += day["steps"]
+  # collects step count from days across the week
+
+  average = total_steps / len(health_data)
+  # divide the total amount by the number of days (not the indices!)
+  
+  return average
+
