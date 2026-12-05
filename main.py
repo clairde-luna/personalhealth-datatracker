@@ -46,6 +46,7 @@ health_data = [
 def greet():
   print("Welcome to your Health Tracker!")
 
+# calculates average steps
 def calculate_average_steps():
   total_steps = 0
 
@@ -58,3 +59,12 @@ def calculate_average_steps():
   
   return average
 
+# calculates the average sleep length
+def calculate_average_sleep():
+  total_sleep = 0
+  
+  for day in health_data:
+    total_sleep += day["sleep"]
+
+  average = total_sleep / len(health_data)
+  return average
