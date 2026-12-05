@@ -59,7 +59,7 @@ def calculate_average_steps():
   
   return average
 
-# calculates the average sleep length
+# calculates the average sleep length DEFAULT
 def calculate_average_sleep():
   total_sleep = 0
   
@@ -68,3 +68,12 @@ def calculate_average_sleep():
 
   average = total_sleep / len(health_data)
   return average
+
+# calculates average sleep GIVEN DATA
+def calculate_average_sleep(data):  # data = parameter
+    total_sleep = 0
+
+    for day in data:
+        total_sleep += day["sleep"]
+
+    return total_sleep / len(data)
